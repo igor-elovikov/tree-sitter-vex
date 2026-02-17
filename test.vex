@@ -1,0 +1,288 @@
+// ── Geometry attributes ───────────────────────────────────
+v@P = {0, 1, 0};
+f@mass = 1.0;
+i@id = 42;
+@Cd = {1, 0, 0};
+s@name = "hello";
+u@uv = {0.5, 0.5};
+d@metadata = 0;
+p@orient = {0, 0, 0, 1};
+2@uv2 = {0.0, 1.0};
+3@N = {0, 1, 0};
+4@rest = {0, 0, 0, 1};
+
+// ── Functions ─────────────────────────────────────────────
+
+// With `function` keyword
+function int add(int x, y) {
+    return x + y;
+}
+
+// Without `function` keyword
+float multiply(float a, b) {
+    return a * b;
+}
+
+// Semicolon-separated parameter groups
+vector blend(float t; vector a, b) {
+    return a * (1 - t) + b * t;
+}
+
+// No parameters
+void doNothing() {
+    return;
+}
+
+// Export and const qualifiers
+float myFunc(export float result; const int mode) {
+    result = (float)mode;
+    return result;
+}
+
+// Array parameter
+float sum(float values[]) {
+    float s = 0;
+    return s;
+}
+
+// ── Structs ───────────────────────────────────────────────
+
+struct Light {
+    vector pos;
+    vector color;
+    float intensity;
+    int active;
+};
+
+struct Transform {
+    vector translate;
+    float scale = 1.0;
+
+    function vector apply(vector p) {
+        return p * this.scale + this.translate;
+    }
+
+    function void reset() {
+        this.scale = 1.0;
+        this.translate = {0, 0, 0};
+    }
+};
+
+// Struct usage
+Transform xform;
+xform.scale = 2.0;
+xform.translate = {1, 0, 0};
+vector result = xform->apply(v@P);
+xform->reset();
+
+// ── Variable declarations ─────────────────────────────────
+
+int a = 1;
+float x = 1.0, y = 2.0, z = 3.0;
+vector pos = {1, 2, 3};
+vector4 orient = {0, 0, 0, 1};
+matrix3 m3;
+matrix xform2;
+string path = "/obj/geo1";
+int arr[];
+float vals[] = {1.0, 2.0, 3.0};
+
+// Export declaration
+export float mass = 1.0;
+
+// ── Control flow ──────────────────────────────────────────
+
+// If / else
+if (x > 0) {
+    x = -x;
+} else {
+    x = x * 2;
+}
+
+// Nested if/else
+if (a == 1) {
+    x = 1;
+} else if (a == 2) {
+    x = 2;
+} else {
+    x = 0;
+}
+
+// Single-statement bodies
+if (x > 0)
+    x = 0;
+else
+    x = 1;
+
+// For loop
+for (int i = 0; i < 10; i++) {
+    x += i;
+}
+
+// For loop with multiple inits
+for (int i = 0, j = 10; i < j; i++) {
+    x += i;
+}
+
+// Empty for
+for (;;) {
+    break;
+}
+
+// While
+while (x > 0) {
+    x -= 1;
+}
+
+// Do-while
+do {
+    x += 1;
+} while (x < 100);
+
+// Foreach
+foreach (int val; arr) {
+    x += val;
+}
+
+// Foreach with index
+foreach (int idx; int val; arr) {
+    x += val * idx;
+}
+
+// Break and continue
+for (int i = 0; i < 100; i++) {
+    if (i == 50)
+        break;
+    if (i % 2 == 0)
+        continue;
+    x += i;
+}
+
+// ── Expressions ───────────────────────────────────────────
+
+// Arithmetic
+x = 1 + 2;
+x = 3 - 4;
+x = 5 * 6;
+x = 7 / 8;
+x = 9 % 10;
+
+// Comparison
+a = x == y;
+a = x != y;
+a = x < y;
+a = x > y;
+a = x <= y;
+a = x >= y;
+
+// Logical
+a = x > 0 && y > 0;
+a = x > 0 || y > 0;
+a = !a;
+
+// Bitwise
+a = a & 0xFF;
+a = a | 0x0F;
+a = a ^ 0xAA;
+a = ~a;
+a = a << 2;
+a = a >> 1;
+
+// Ternary
+x = (a > 0) ? 1.0 : 0.0;
+
+// Assignment operators
+x += 1;
+x -= 2;
+x *= 3;
+x /= 4;
+a %= 5;
+a <<= 1;
+a >>= 2;
+a &= 0xFF;
+a |= 0x0F;
+a ^= 0xAA;
+
+// Increment / decrement
+x++;
+x--;
+++x;
+--x;
+
+// Cast expressions
+float casted = (float)a;
+float casted2 = float(a);
+int truncated = (int)x;
+vector v = (vector)0;
+string s = string(a);
+
+// Function calls
+x = sin(y);
+pos = set(1, 2, 3);
+x = fit(x, 0, 1, -1, 1);
+x = clamp(x, 0, 1);
+
+// Subscript
+x = arr[0];
+arr[1] = 2.0;
+
+// Member access
+x = pos.x;
+pos.y = 1.0;
+
+// Nested expressions
+x = sin(x * 3.14) + cos(y * 3.14) * 0.5;
+a = (a + 1) * (a - 1);
+
+// ── Literals ──────────────────────────────────────────────
+
+// Integers
+a = 0;
+a = 42;
+a = 0xFF;
+a = 0xff;
+a = 0X1A;
+a = 077;
+
+// Floats
+x = 1.0;
+x = .5;
+x = 1.;
+x = 1e10;
+x = 1.5e-3;
+x = .5E+2;
+
+// Strings
+s = "hello world";
+s = "tab\there";
+s = "newline\n";
+s = "quote\"inside";
+s = "backslash\\path";
+s = "";
+
+// Initializer lists
+pos = {0, 0, 0};
+orient = {0, 0, 0, 1};
+
+// ── Preprocessor ──────────────────────────────────────────
+
+#include "math.h"
+#define PI 3.14159
+#define TWO_PI (2 * PI)
+#ifdef ENABLE_FEATURE
+#endif
+#ifndef GUARD
+#define GUARD
+#endif
+#pragma once
+#undef PI
+
+// ── Comments ──────────────────────────────────────────────
+
+// Line comment
+/* Block comment */
+/* Multi-line
+   block
+   comment */
+x = 1; // inline comment
+x = /* inline block */ 2;
