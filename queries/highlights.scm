@@ -8,7 +8,9 @@
 
 (preprocessor
   "#" @keyword.directive
-  directive: (preprocessor_directive) @keyword.directive
+  directive: (preprocessor_directive) @keyword.directive)
+
+(preprocessor
   argument: (preprocessor_arg) @string)
 
 ; ── Literals ──────────────────────────────────────────────
