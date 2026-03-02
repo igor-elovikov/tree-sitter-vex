@@ -92,8 +92,13 @@ export default grammar({
             $.preprocessor_directive,
           ),
         ),
-        optional(field("argument", alias(/[^\n]*/, $.preprocessor_arg))),
-        /\n/,
+        optional(
+          field(
+            "argument",
+            alias(token.immediate(/[^\n]+/), $.preprocessor_arg),
+          ),
+        ),
+        token.immediate(/\n/),
       ),
 
     // ── Comments ──────────────────────────────────────────────

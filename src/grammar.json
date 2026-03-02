@@ -109,8 +109,11 @@
               "content": {
                 "type": "ALIAS",
                 "content": {
-                  "type": "PATTERN",
-                  "value": "[^\\n]*"
+                  "type": "IMMEDIATE_TOKEN",
+                  "content": {
+                    "type": "PATTERN",
+                    "value": "[^\\n]+"
+                  }
                 },
                 "named": true,
                 "value": "preprocessor_arg"
@@ -122,8 +125,11 @@
           ]
         },
         {
-          "type": "PATTERN",
-          "value": "\\n"
+          "type": "IMMEDIATE_TOKEN",
+          "content": {
+            "type": "PATTERN",
+            "value": "\\n"
+          }
         }
       ]
     },
