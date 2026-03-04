@@ -33,6 +33,10 @@ VEX is C-like with these key differences:
 - Preprocessor: `#include`, `#define`, `#ifdef`, etc.
 - Initializer lists: `{1, 2, 3}`
 
+## Data files
+
+- `vex-functions.json` — JSON array of all built-in VEX function names (~1099), extracted from `$HFS/houdini/help/vex.zip` using `extract_vex_functions.py`.
+
 ## Build
 
 ```sh
