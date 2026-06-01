@@ -78,6 +78,10 @@
 (parameter_declarator
   name: (identifier) @variable.parameter)
 
+; Range-based for loop variable
+(for_statement
+  name: (identifier) @variable)
+
 ; ── Member access ─────────────────────────────────────────
 
 (member_expression

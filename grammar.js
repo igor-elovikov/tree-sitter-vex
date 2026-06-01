@@ -237,15 +237,27 @@ export default grammar({
         ";",
       ),
 
+    // C-style: for(init; cond; update)
+    // Range-based: for(type name : iterable)
     for_statement: ($) =>
       seq(
         "for",
         "(",
-        field("init", optional($._for_init)),
-        ";",
-        field("condition", optional($._expression)),
-        ";",
-        field("update", optional($._expression)),
+        choice(
+          seq(
+            field("init", optional($._for_init)),
+            ";",
+            field("condition", optional($._expression)),
+            ";",
+            field("update", optional($._expression)),
+          ),
+          seq(
+            field("type", $._type),
+            field("name", $.identifier),
+            ":",
+            field("iterable", $._expression),
+          ),
+        ),
         ")",
         field("body", $._statement),
       ),

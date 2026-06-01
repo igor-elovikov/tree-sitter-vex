@@ -30,6 +30,7 @@ VEX is C-like with these key differences:
 ### Other
 - Both cast styles: `(float)x` and `float(x)`
 - `foreach` with optional index: `foreach(int i; int val; array)`
+- `for` C-style and range-based (C++ style): `for(string g : groups)`
 - Preprocessor: `#include`, `#define`, `#ifdef`, etc.
 - Initializer lists: `{1, 2, 3}`
 

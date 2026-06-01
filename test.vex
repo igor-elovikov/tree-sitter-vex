@@ -30,6 +30,9 @@ vector blend(float t; vector a, b) {
 
 // No parameters
 void doNothing() {
+    sin();
+    point();
+    fnc();
     return;
 }
 
@@ -147,6 +150,17 @@ foreach (int val; arr) {
 // Foreach with index
 foreach (int idx; int val; arr) {
     x += val * idx;
+}
+
+// Range-based for (C++ style)
+string groups[] = {"a", "b"};
+for (string group : groups) {
+    x += atoi(group);
+}
+
+// Range-based for over function result
+for (int pt : neighbours(0, @ptnum)) {
+    x += pt;
 }
 
 // Break and continue
