@@ -266,6 +266,13 @@ x = 1e10;
 x = 1.5e-3;
 x = .5E+2;
 
+// Float `f` suffix
+x = 1.0f;
+x = 1.f;
+x = .5f;
+x = 2f;
+x = 1.5e-3f;
+
 // Strings
 s = "hello world";
 s = "tab\there";
